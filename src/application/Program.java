@@ -1,4 +1,6 @@
 package application;
+import entities.Product;
+import java.util.ArrayList;
 
 import java.util.Locale;
 import java.util.Scanner;
@@ -10,10 +12,11 @@ public class Program {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
+        ArrayList<Product> products = new ArrayList<>();
+
         int option = -1;
 
          while (option != 0) {
-
 
              System.out.println();
              System.out.println("========== STOCK MANAGER ==========");
@@ -24,21 +27,69 @@ public class Program {
              System.out.println("0 - Sair");
              System.out.println();
              System.out.println("===================================");
-             System.out.print("Escolha uma opcao: ");
+             System.out.print("Escolha uma opcão: ");
              option = sc.nextInt();
+             sc.nextLine();
 
              switch (option) {
 
                  case 1:
                      System.out.println("[INFO] Você selecionou a opção de cadastro de produtos.");
+
+                     System.out.println();
+                     System.out.println("Digite o nome do produto: ");
+                     String name = sc.nextLine();
+
+                     System.out.println();
+                     System.out.println("Digite o preço do produto: ");
+                     double price = sc.nextDouble();
+
+                     System.out.println();
+                     System.out.println("Digite a quantidade em estoque: ");
+                     int quantity = sc.nextInt();
+
+                     Product nomeDoObjeto = new Product(name, price, quantity);
+                     products.add(nomeDoObjeto);
+
                      break;
 
                  case 2:
                      System.out.println("[INFO] Você selecionou a listagem de produtos.");
+
+                     if(products.size() == 0) {
+                         System.out.println();
+                         System.out.println("Nenhum produto cadastrado.");
+                     } else {
+                         for (Product product : products) {
+                             System.out.println();
+                             System.out.println("Nome: " + product.getName());
+                             System.out.println("Preço: " + product.getPrice());
+                             System.out.println("Quantidade: " + product.getQuantity());
+                         }
+                     }
                      break;
 
                  case 3:
                      System.out.println("[INFO] Você selecionou a consulta de estoque.");
+
+                     System.out.println();
+                     System.out.println("Digite o nome do produto que deseja consultar: ");
+                     String nameProduct = sc.nextLine();
+
+                     boolean found = false;
+
+                     for(Product product : products) {
+                         if(product.getName().equalsIgnoreCase(nameProduct)) {
+                             found = true;
+                             System.out.println();
+                             System.out.println("Nome: " + product.getName());
+                             System.out.println("Preço: " + product.getPrice());
+                             System.out.println("Quantidade: " + product.getQuantity());
+                         }
+                     }
+                     if(!found) {
+                         System.out.println("Produto não encontrado.");
+                     }
                      break;
 
                  case 0:

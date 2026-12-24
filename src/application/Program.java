@@ -25,6 +25,7 @@ public class Program {
              System.out.println("2 - Listar produtos");
              System.out.println("3 - Consultar estoque");
              System.out.println("4 - Remover produto");
+             System.out.println("5 - Atualizar produto");
              System.out.println("0 - Sair");
              System.out.println();
              System.out.println("===================================");
@@ -106,6 +107,37 @@ public class Program {
                      } else {
                          System.out.println();
                          System.out.println("Produto não encontrado!");
+                     }
+                     break;
+
+                 case 5:
+                     System.out.println();
+                     System.out.print("Qual produto você deseja atualizar? ");
+                     String updateProduct = sc.nextLine();
+
+                      found = false;
+
+                     for (Product product : products) {
+                         if (product.getName().equalsIgnoreCase(updateProduct)) {
+                             found = true;
+                             System.out.print("Digite o novo preço: ");
+                             double newPrice = sc.nextDouble();
+
+                             product.setPrice(newPrice);
+
+                             System.out.println();
+                             System.out.print("Digite a nova quantidade: ");
+                             int newQuantity = sc.nextInt();
+
+                             product.setQuantity(newQuantity);
+
+                             System.out.println("Produto atualizado com sucesso!");
+                         }
+                     }
+
+                     if(!found) {
+                         System.out.println();
+                         System.out.println("Produto não encontrado");
                      }
                      break;
 

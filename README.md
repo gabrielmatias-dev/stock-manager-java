@@ -1,12 +1,12 @@
-# Stock Manager Java
+# Java Stock Manager
 
-A console-based inventory management application developed in Java to practice programming logic, object-oriented programming (OOP), and product management.
+A console-based stock management application developed in Java to practice programming logic, object-oriented programming (OOP), and product management.
 
 ## About the Project
 
 Stock Manager is a console application designed to manage products and their inventory information.
 
-This project is part of my learning journey as a Software Engineering student, where I apply programming concepts through practical development.
+This project is part of my learning journey as a Software Engineering student, where I apply programming concepts through hands-on development.
 
 ## Features
 
@@ -16,8 +16,9 @@ This project is part of my learning journey as a Software Engineering student, w
 - Product search by full or partial name
 - Case-insensitive product search
 - Product removal
+- Product updates (price and quantity)
 - Display of product information, including name, price, and quantity
-- Price formatting in Brazilian Real (BRL)
+- Brazilian Real (BRL) price formatting
 
 ## Technologies Used
 
@@ -42,7 +43,6 @@ stock-manager-java/
 ## Planned Features
 
 - Input validation
-- Product editing
 - MySQL database integration
 - Data persistence using JDBC
 
@@ -50,7 +50,7 @@ stock-manager-java/
 
 🚧 **In Development**
 
-New features and improvements are being implemented as I continue developing my Java programming skills.
+New features and improvements are being implemented as I continue to develop my Java programming skills.
 
 ## Author
 

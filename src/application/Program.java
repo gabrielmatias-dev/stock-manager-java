@@ -24,6 +24,7 @@ public class Program {
              System.out.println("1 - Cadastrar produto");
              System.out.println("2 - Listar produtos");
              System.out.println("3 - Consultar estoque");
+             System.out.println("4 - Remover produto");
              System.out.println("0 - Sair");
              System.out.println();
              System.out.println("===================================");
@@ -37,15 +38,15 @@ public class Program {
                      System.out.println("[INFO] Você selecionou a opção de cadastro de produtos.");
 
                      System.out.println();
-                     System.out.println("Digite o nome do produto: ");
+                     System.out.print("Digite o nome do produto: ");
                      String name = sc.nextLine();
 
                      System.out.println();
-                     System.out.println("Digite o preço do produto: ");
+                     System.out.print("Digite o preço do produto: ");
                      double price = sc.nextDouble();
 
                      System.out.println();
-                     System.out.println("Digite a quantidade em estoque: ");
+                     System.out.print("Digite a quantidade em estoque: ");
                      int quantity = sc.nextInt();
 
                      Product nomeDoObjeto = new Product(name, price, quantity);
@@ -58,12 +59,12 @@ public class Program {
 
                      if(products.size() == 0) {
                          System.out.println();
-                         System.out.println("Nenhum produto cadastrado.");
+                         System.out.print("Nenhum produto cadastrado.");
                      } else {
                          for (Product product : products) {
                              System.out.println();
                              System.out.println("Nome: " + product.getName());
-                             System.out.println("Preço: " + product.getPrice());
+                             System.out.printf("Preço: R$ %.2f%n ", product.getPrice());
                              System.out.println("Quantidade: " + product.getQuantity());
                          }
                      }
@@ -73,22 +74,38 @@ public class Program {
                      System.out.println("[INFO] Você selecionou a consulta de estoque.");
 
                      System.out.println();
-                     System.out.println("Digite o nome do produto que deseja consultar: ");
+                     System.out.print("Digite o nome do produto que deseja consultar: ");
                      String nameProduct = sc.nextLine();
 
                      boolean found = false;
 
                      for(Product product : products) {
-                         if(product.getName().equalsIgnoreCase(nameProduct)) {
+                         if(product.getName().toLowerCase().contains(nameProduct.toLowerCase())) {
                              found = true;
                              System.out.println();
                              System.out.println("Nome: " + product.getName());
-                             System.out.println("Preço: " + product.getPrice());
+                             System.out.printf("Preço: R$ %.2f%n ", product.getPrice());
                              System.out.println("Quantidade: " + product.getQuantity());
                          }
                      }
                      if(!found) {
                          System.out.println("Produto não encontrado.");
+                     }
+                     break;
+
+                 case 4:
+                     System.out.println();
+                     System.out.print("Digite o nome do produto que deseja remover: ");
+                     String removedProduct = sc.nextLine();
+
+                     boolean removed = products.removeIf(p -> p.getName().equalsIgnoreCase(removedProduct));
+
+                     if (removed) {
+                         System.out.println();
+                         System.out.println("Produto removido com sucesso!");
+                     } else {
+                         System.out.println();
+                         System.out.println("Produto não encontrado!");
                      }
                      break;
 

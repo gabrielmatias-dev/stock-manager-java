@@ -17,6 +17,7 @@ This project is part of my learning journey as a Software Engineering student, w
 - Case-insensitive product search
 - Product removal
 - Product updates (price and quantity)
+- Input validation to prevent negative prices and quantities
 - Display of product information, including name, price, and quantity
 - Brazilian Real (BRL) price formatting
 
@@ -42,19 +43,19 @@ stock-manager-java/
 
 ## Planned Features
 
-- Input validation
+- Additional input validation
 - MySQL database integration
 - Data persistence using JDBC
 
 ## Project Status
 
-🚧 **In Development**
+🚧 In Development
 
 New features and improvements are being implemented as I continue to develop my Java programming skills.
 
 ## Author
 
-**Gabriel Matias de Albuquerque**
+Gabriel Matias de Albuquerque
 
 Software Engineering Student | Java Backend Development
 
